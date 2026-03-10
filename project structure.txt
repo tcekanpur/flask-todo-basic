@@ -1,0 +1,9 @@
+todo-flask-app/
+│
+├── app.py
+├── requirements.txt
+├── templates/
+│   ├── base.html
+│   └── index.html
+└── static/
+    └── style.css
