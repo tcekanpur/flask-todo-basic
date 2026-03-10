@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="todo-container">
+    <!-- Add Todo Form -->
+    <form action="/add" method="post" class="add-form">
+        <input type="text" name="todo_text" placeholder="Enter a new todo..." required>
+        <button type="submit">Add Todo</button>
+    </form>
+
+    <!-- Todo List -->
+    <ul class="todo-list">
+        {% for todo in todos %}
+        <li class="todo-item {% if todo.completed %}completed{% endif %}">
+            <span class="todo-text">{{ todo.text }}</span>
+            <div class="todo-actions">
+                <a href="/complete/{{ todo.id }}" class="complete-btn">
+                    {% if todo.completed %}Undo{% else %}Complete{% endif %}
+                </a>
+                <a href="/delete/{{ todo.id }}" class="delete-btn" onclick="return confirm('Delete this todo?')">Delete</a>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <!-- Empty State -->
+    {% if todos|length == 0 %}
+    <p class="empty-state">No todos yet! Add one above ☝️</p>
+    {% endif %}
+
+    <!-- Footer with Stats -->
+    {% if todos|length > 0 %}
+    <div class="todo-footer">
+        <span>Total: {{ todos|length }} | Completed: {{ todos|selectattr('completed', 'equalto', true)|list|length }}</span>
+        {% if todos|selectattr('completed', 'equalto', true)|list|length > 0 %}
+        <a href="/clear-completed" class="clear-btn" onclick="return confirm('Clear all completed todos?')">Clear Completed</a>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
